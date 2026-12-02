@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Homepage</title>
+        <link rel="stylesheet" href="styles.css" />
+        <script src="script.js" defer></script>
+    </head>
+
+    <body>
+        <header>
+            <h1>Nomadic Co.</h1>
+
+            <nav>
+                <a href="index.html" class="nav-link active"><img src="icons/bed.png" class="icon" />Stays</a>
+
+                <a href="flights.html" class="nav-link"> <img src="icons/airplane.png" class="icon" />Flights</a>
+
+                <a href="cars.html" class="nav-link"> <img src="icons/car.png" class="icon" />Cars</a>
+
+                <a href="activities.html " class="nav-link">
+                    <img src="icons/ferris-wheel.png" class="icon" />Activities</a
+                >
+            </nav>
+        </header>
+
+        <main>
+            <div class="search-section">
+                <img src="pictures/city-mountains.jpg" class="main-pic" />
+
+                <div class="search-content">
+                    <h2>Stays</h2>
+                    <p class="caption">Paradise made comfortable</p>
+                    <div class="input-container">
+                        <input type="text" id="placeSearch" placeholder="Destination" />
+
+                        <div class="date-container">
+                            <input type="date" id="checkIn" name="check-in" />
+
+                            <input type="date" id="checkOut" name="check-out" />
+                        </div>
+
+                        <div class="occupancy-container">
+                            <!-- Button that opens the form -->
+                            <button id="occupancyBar">
+                                <div class="occupancyButtonText">
+                                    <label for="summaryText" class="summary-label">Select occupancy</label>
+                                    <p id="summaryText">2 adults · 0 children · 1 room</p>
+                                </div>
+                                <p id="arrow">⌄</p>
+                            </button>
+
+                            <!-- Popup form -->
+                            <div id="occupancyPanel" hidden>
+                                <div class="counter-row">
+                                    <label>Adults</label>
+                                    <div class="counter adults">
+                                        <button class="minus" data-type="adults">-</button>
+                                        <p id="adultsCount">2</p>
+                                        <button class="plus" data-type="adults">+</button>
+                                    </div>
+                                </div>
+
+                                <div class="counter-row">
+                                    <label>Children</label>
+                                    <div class="counter">
+                                        <button class="minus" data-type="children">-</button>
+                                        <p id="childrenCount">0</p>
+                                        <button class="plus" data-type="children">+</button>
+                                    </div>
+                                </div>
+
+                                <div class="counter-row">
+                                    <label>Rooms</label>
+                                    <div class="counter rooms">
+                                        <button class="minus" data-type="rooms">-</button>
+                                        <p id="roomsCount">1</p>
+                                        <button class="plus" data-type="rooms">+</button>
+                                    </div>
+                                </div>
+
+                                <button id="doneButton">Done</button>
+                            </div>
+                        </div>
+
+                        <button id="searchButton">Search</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-container">
+                <fieldset>
+                    <legend>Nightly Price</legend>
+
+                    <div>
+                        <label for="minPrice">Min Price</label>
+                        <input type="number" id="minPrice"/>
+                    </div>
+                    <div>
+                        <label for="maxPrice">Max Price</label>
+                        <input type="number" id="maxPrice"/>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Rating</legend>
+
+                    <div class="star-rating">
+                        <div>
+                            <input type="checkbox" id="five-stars" name="rating" value="5" />
+                            <label for="five-stars">★★★★★</label>
+                        </div>
+                        <div>
+                            <input type="checkbox" id="four-stars" name="rating" value="4" />
+                            <label for="four-stars">★★★★☆</label>
+                        </div>
+                        <div>
+                            <input type="checkbox" id="three-stars" name="rating" value="3" />
+                            <label for="three-stars">★★★☆☆</label>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="amenitiesContainer">
+                    <legend>Amenities</legend>
+
+                    <div>
+                        <input type="checkbox" id="wifi" name="amenities" value="wifi" />
+                        <label for="wifi">Wifi</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="breakfast" name="amenities" value="breakfast" />
+                        <label for="breakfast">Breakfast</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="pool" name="amenities" value="pool" />
+                        <label for="pool">Pool</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="aircon" name="amenities" value="air_conditioning" />
+                        <label for="aircon">Air Conditioning</label>
+                    </div>
+
+                    <div>
+                        <input type="checkbox" id="pet-friendly" name="amenities" value="pet_friendly" />
+                        <label for="pet-friendly">Pet Friendly</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="free-park" name="amenities" value="free_parking" />
+                        <label for="free-park">Free Parking</label>
+                    </div>
+
+                    <div>
+                        <input type="checkbox" id="wc-access" name="amenities" value="wheelchair_accessible" />
+                        <label for="wc-access">Wheelchair Accessible</label>
+                    </div>
+                </fieldset>
+            </div>
+
+            <section id="placeContainer">
+                <article class="placeCard" id="placeTemplate">
+                    <article class="placePics">
+                        <button class="prevButton">❮</button>
+                        <img class="placeImg" src="" alt="Hotel image" />
+                        <button class="nextButton">❯</button>
+                    </article>
+
+                    <div class="infoBox">
+                        <div class="topInfoBox">
+                            <div class="nameAndPrice">
+                                <p class="name"></p>
+                                <div class="prices">
+                                    <p class="totalPrice"></p>
+                                    <p class="nightlyPrice"></p>
+                                </div>
+                            </div>
+                            <p class="address"></p>
+                            <p class="rating"></p>
+                        </div>
+                        <div class="amenitiesAndReserve">
+                            <div class="amenPanelContainer">
+                                <button class="amenitiesButton">
+                                    <p class="showAmenities">Offered Amenities</p>
+                                    <p class="amenArrow">⌄</p>
+                                </button>
+
+                                <div class="amenitiesPanel" hidden>
+                                    <p class="amenities"></p>
+                                </div>
+                            </div>
+
+                            <button class="reserveButton">Reserve</button>
+                        </div>
+                    </div>
+                </article>
+            </section>
+        </main>
+
+        <footer>
+            <div class="top-foot">
+                <h2>About</h2>
+                <h2>Explore</h2>
+                <h2>Support</h2>
+            </div>
+
+            <div class="bottom-foot">
+                <h3>Privacy Statement</h3>
+                <h3>Contact us</h3>
+                <h3>Terms of Use</h3>
+            </div>
+        </footer>
+    </body>
+</html>
